@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>angy_parking_assistant</name>
+  <version>0.0.1</version>
+  <description>Navigation-field parking assistant (Oetiker, Baker, Guzzella 2009) in C++ that backs the Waver into the docking bay of angy_sim_ros2 through rosbridge topics (/scan, /sim/waver/noisy_pose, /goal_pose, /cmd_vel) using simulation time.</description>
+  <maintainer email="aldajo92@gmail.com">Alejandro Daniel José Gómez Flórez</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+
+  <exec_depend>ros2launch</exec_depend>
+  <!-- rosbridge_parking.launch.py composes the upstream rosbridge_server
+       launch with the node, as the docking and DWA packages do. -->
+  <exec_depend>rosbridge_server</exec_depend>
+  <exec_depend>rosapi</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

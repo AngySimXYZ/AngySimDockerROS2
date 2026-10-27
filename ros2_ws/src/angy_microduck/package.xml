@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>angy_microduck</name>
+  <version>0.0.1</version>
+  <description>
+    Walks the Microduck in the angy_sim simulator with Pollen Robotics' trained
+    policy, velstand.onnx: the IMU, the joints and the /cmd_vel the simulator
+    publishes in, fourteen joint positions on /microduck/joint_commands out.
+  </description>
+  <maintainer email="aldajo92.gf@gmail.com">Alejandro Daniel José Gómez Flórez</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <!-- onnxruntime has no rosdep key on Humble: it is a pip install, in the
+       Dockerfile; see README.md. -->
+
+  <!-- Runtime-only deps for the launch files under launch/. -->
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <!-- rosbridge_microduck.launch.py composes the WebSocket bridge the
+       simulator connects to at ws://localhost:9090. -->
+  <exec_depend>rosbridge_server</exec_depend>
+  <exec_depend>rosapi</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
