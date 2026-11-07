@@ -3,7 +3,7 @@
 <package format="3">
   <name>angy_localization</name>
   <version>0.0.1</version>
-  <description>The Waver localised on its lidar in angy_sim_ros2: wheel encoders and IMU odometry as on the robot (i2c_motor_driver, waver_odometry), a map drawn from the scenario's walls served by nav2_map_server, nav2_amcl, and the estimate on /localization/pose for the parking assistant.</description>
+  <description>The Waver localised on its lidar in angy_sim_ros2: odometry as on the robot (waver_odometry, from the speed measured at the wheels on /wheel_vel and the IMU's heading), a map drawn from the scenario's walls served by nav2_map_server, nav2_amcl, and the estimate on /localization/pose for the parking assistant.</description>
   <maintainer email="aldajo92@gmail.com">Alejandro Daniel José Gómez Flórez</maintainer>
   <license>MIT</license>
 

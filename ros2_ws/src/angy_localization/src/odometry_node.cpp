@@ -1,7 +1,8 @@
 // Copyright 2026 Alejandro Daniel José Gómez Flórez.
 // Licensed under the MIT License.
 //
-// waver_odometry, as on the robot: the driver's forward speed (/vel_from_i2c)
+// waver_odometry, as on the robot: the forward speed measured at the wheels
+// (/wheel_vel; the robot's motor driver publishes it on /vel_from_i2c)
 // integrated along the IMU's absolute yaw (/imu/data) into /odom and the
 // odom → base_footprint transform, with the reset_odometry service.
 //
@@ -26,7 +27,7 @@
 #include <tf2/LinearMath/Quaternion.h>
 #include <tf2_ros/transform_broadcaster.h>
 
-#include "angy_localization/wheel_odometry.hpp"
+#include "angy_localization/odometry.hpp"
 
 namespace angy_localization
 {
@@ -41,7 +42,7 @@ public:
     declare_parameter<std::string>("odom_frame", "odom");
     declare_parameter<std::string>("base_frame", "base_footprint");
     declare_parameter<std::string>("odom_topic", "/odom");
-    declare_parameter<std::string>("vel_topic", "/vel_from_i2c");
+    declare_parameter<std::string>("vel_topic", "/wheel_vel");
     declare_parameter<std::string>("imu_topic", "/imu/data");
     declare_parameter<bool>("use_imu", true);
     declare_parameter<bool>("publish_tf", true);

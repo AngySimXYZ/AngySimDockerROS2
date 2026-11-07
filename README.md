@@ -57,7 +57,7 @@ so when the simulation pauses, they wait for it.
 │   ├── angy_dwa_controller     DWA controller driving the sim over rosbridge (C++)
 │   ├── angy_docking            docking, consumes /sim/ego/noisy_pose (C++)
 │   ├── angy_parking_assistant  navigation-field parking assistant, Oetiker et al. 2009 (C++)
-│   ├── angy_localization       the Waver on AMCL: encoders, IMU odometry, map, nav2_amcl (C++)
+│   ├── angy_localization       the Waver on AMCL: odometry from wheel speed + IMU, map, nav2_amcl (C++)
 │   ├── angy_anymal             ANYmal C trot: /cmd_vel in, joint positions out (Python)
 │   ├── angy_microduck          the Microduck's trained policy through onnxruntime (Python)
 │   ├── dwa_planner*            planner, standalone (submodule)
