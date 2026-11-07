@@ -23,25 +23,21 @@ find_package(tf2_ros REQUIRED)
 
 include_directories(include)
 
-# The encoder, driver and odometry arithmetic, ROS-free, so it is tested
-# without rclcpp and the nodes only convert messages.
-add_library(wheel_odometry src/wheel_odometry.cpp)
-
-add_executable(encoder_node src/encoder_node.cpp)
-target_link_libraries(encoder_node wheel_odometry)
-ament_target_dependencies(encoder_node rclcpp geometry_msgs sensor_msgs)
+# The odometry arithmetic, ROS-free, so it is tested without rclcpp and the
+# nodes only convert messages.
+add_library(odometry src/odometry.cpp)
 
 add_executable(odometry_node src/odometry_node.cpp)
-target_link_libraries(odometry_node wheel_odometry)
+target_link_libraries(odometry_node odometry)
 ament_target_dependencies(odometry_node
   rclcpp geometry_msgs nav_msgs sensor_msgs std_srvs tf2 tf2_ros)
 
 add_executable(pose_node src/pose_node.cpp)
-target_link_libraries(pose_node wheel_odometry)
+target_link_libraries(pose_node odometry)
 ament_target_dependencies(pose_node
   rclcpp geometry_msgs nav_msgs nav2_msgs tf2 tf2_ros)
 
-install(TARGETS encoder_node odometry_node pose_node
+install(TARGETS odometry_node pose_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
@@ -60,8 +56,8 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 
   find_package(ament_cmake_gtest REQUIRED)
-  ament_add_gtest(test_wheel_odometry test/test_wheel_odometry.cpp)
-  target_link_libraries(test_wheel_odometry wheel_odometry)
+  ament_add_gtest(test_odometry test/test_odometry.cpp)
+  target_link_libraries(test_odometry odometry)
 endif()
 
 ament_package()

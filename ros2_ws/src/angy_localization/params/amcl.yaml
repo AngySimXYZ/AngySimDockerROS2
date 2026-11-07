@@ -29,7 +29,8 @@ amcl:
     first_map_only: false
 
     # Motion model. The heading comes from the IMU and the distance from the
-    # encoders, both good: the robot's values, which leave room for both.
+    # speed measured at the wheels, both good: the robot's values, which leave
+    # room for both.
     robot_model_type: nav2_amcl::DifferentialMotionModel
     alpha1: 0.1
     alpha2: 0.1

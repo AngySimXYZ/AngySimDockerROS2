@@ -36,7 +36,7 @@
 #include <tf2_ros/buffer.h>
 #include <tf2_ros/transform_listener.h>
 
-#include "angy_localization/wheel_odometry.hpp"
+#include "angy_localization/odometry.hpp"
 
 namespace angy_localization
 {
