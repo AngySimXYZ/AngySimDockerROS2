@@ -1,0 +1,8 @@
+# Drawn by scenario_to_map.py from robot-waver-docking.json; the simulator's world frame is map.
+image: robot_waver_docking.pgm
+mode: trinary
+resolution: 0.025
+origin: [-3.5500, -3.5500, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.25

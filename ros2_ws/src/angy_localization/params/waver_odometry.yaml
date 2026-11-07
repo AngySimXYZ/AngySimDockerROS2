@@ -1,0 +1,58 @@
+# The Waver's wheel encoders and odometry in the simulator.
+#
+# waver_encoder_node stands in for i2c_motor_driver/velocity_node on the
+# robot and takes the same driver parameters; the encoder ones say what the
+# simulator's exact wheel angles are made into before the driver sees them.
+# Defaults are the simulated Waver's geometry (wheelRadius 0.0406 m and
+# wheelSeparation 0.25 m in robot-waver-docking.json). On the robot the
+# driver runs with wheel_radius 0.08, wheel_base 0.128, vx_scaling_factor 2.0
+# and vw_scaling_factor 2.4, factors fitted to what it measured; set them here
+# to see what they do to the odometry.
+
+waver_encoder_node:
+  ros__parameters:
+    joint_states_topic: /sim/waver/joint_states
+    # Each side is the mean of its joints, as the driver reports one speed per side.
+    left_joints: [wheel_front_left_joint, wheel_back_left_joint]
+    right_joints: [wheel_front_right_joint, wheel_back_right_joint]
+    # The robot's driver is polled at 5 Hz; 20 Hz keeps the odom transform
+    # ahead of the lidar's 10 Hz scans, which AMCL waits on.
+    polling_rate_hz: 20.0
+
+    # --- encoder ---------------------------------------------------------
+    # Counts per wheel revolution, quadrature included: the motor's pulses
+    # per revolution × gear ratio × 4. 1320 is an 11-pulse hall encoder on a
+    # 30:1 gearbox, an example; 0 is an ideal encoder.
+    ticks_per_revolution: 1320
+    # The driver's int16 of rpm × 100: 0.01 rpm steps, ±327.67 rpm.
+    rpm_resolution: 0.01
+    max_rpm: 327.67
+    # Gaussian noise on each reading, rpm. Backing in at 0.15 m/s a wheel
+    # turns at 35 rpm.
+    rpm_noise_stddev: 0.5
+    # Systematic error per side, reading = true × scale: 1.02 is a tyre 2 %
+    # larger than wheel_radius says.
+    left_scale: 1.0
+    right_scale: 1.0
+    noise_seed: 42
+
+    # --- driver (i2c_velocity_node) ----------------------------------------
+    wheel_radius: 0.0406
+    wheel_base: 0.125           # half the track: the driver divides by 2 × wheel_base
+    vx_scaling_factor: 1.0
+    vw_scaling_factor: 1.0
+    vel_topic: /vel_from_i2c
+    joint_states_out_topic: /joint_states
+
+waver_odometry_node:
+  ros__parameters:
+    odom_frame: odom
+    base_frame: base_footprint
+    odom_topic: /odom
+    vel_topic: /vel_from_i2c
+    imu_topic: /imu/data
+    # The robot's node takes its heading from the IMU; false integrates the
+    # driver's turn rate instead.
+    use_imu: true
+    publish_tf: true
+    max_dt: 1.0
