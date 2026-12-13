@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>angy_eav24</name>
+  <version>0.0.1</version>
+  <description>Drives the A2RL EAV24 in AngySim through its own controls (throttle, brake, steering on sensor_msgs/Joy, to the car's powertrain controller in the simulator) and reads back its pose and joints over rosbridge, on simulation time: checks that the line works, then measures speed, acceleration, wheel slip and the friction the tyres used, phase by phase.</description>
+  <maintainer email="aldajo92@gmail.com">Alejandro Daniel José Gómez Flórez</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>rosgraph_msgs</depend>
+  <depend>sensor_msgs</depend>
+
+  <exec_depend>ros2launch</exec_depend>
+  <!-- rosbridge_eav24.launch.py composes the upstream rosbridge_server
+       launch with the node, as the other packages here do. -->
+  <exec_depend>rosbridge_server</exec_depend>
+  <exec_depend>rosapi</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -42,6 +42,7 @@ and connect to rosbridge at `ws://localhost:9090`.
 | `./repo_scripts/launch_parking_amcl.sh` | `angy_localization` + `angy_parking_assistant` + rosbridge: parks the Waver on its own AMCL estimate | `robot-waver-docking-amcl` |
 | `./repo_scripts/launch_anymal.sh` | `angy_anymal` + rosbridge: walks ANYmal C from the page's keyboard | `robot-anymal-ros` |
 | `./repo_scripts/launch_microduck.sh` | `angy_microduck` + rosbridge: walks the Microduck with its trained policy | `robot-microduck-ros` |
+| `./repo_scripts/launch_eav24.sh` | `angy_eav24` + rosbridge: drives the EAV24 through its throttle, brake and steering and measures slip and friction; the car's numbers come from its private package | the EAV24's, in its private package |
 | `./repo_scripts/teleop.sh` | `teleop_twist_keyboard` on `/cmd_vel` | any |
 | `./docker_scripts/bash.sh` | a shell in the running container | |
 | `./docker_scripts/bash.sh "<cmd>"` | one command in the running container | |
@@ -60,6 +61,7 @@ so when the simulation pauses, they wait for it.
 │   ├── angy_localization       the Waver on AMCL: odometry from wheel speed + IMU, map, nav2_amcl (C++)
 │   ├── angy_anymal             ANYmal C trot: /cmd_vel in, joint positions out (Python)
 │   ├── angy_microduck          the Microduck's trained policy through onnxruntime (Python)
+│   ├── angy_eav24              drives the EAV24 by its controls, measures slip and friction (C++)
 │   ├── dwa_planner*            planner, standalone (submodule)
 │   ├── rviz2_visuals           (submodule)
 │   └── car_sim_*               earlier 2D simulators, superseded by AngySim
