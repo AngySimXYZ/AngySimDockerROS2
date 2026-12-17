@@ -21,6 +21,7 @@ RUN apt update && apt install -y \
     ros-${ROS_DISTRO}-rqt-reconfigure \
     ros-${ROS_DISTRO}-interactive-markers \
     ros-${ROS_DISTRO}-rosbridge-suite \
+    ros-${ROS_DISTRO}-teleop-twist-keyboard \
     && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
 # RUN apt update && apt install -y \
