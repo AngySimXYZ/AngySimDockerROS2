@@ -16,13 +16,14 @@ ROS 2 Humble comes from the container, with the workspace in `ros2_ws/`
 mounted into it.
 
 ```bash
-git clone --recurse-submodules git@github.com:AngySimXYZ/AngySimClientROS2.git
-cd AngySimClientROS2
+git clone --recurse-submodules https://github.com/AngySimXYZ/AngySimDockerROS2.git
+cd AngySimDockerROS2
 
 ./docker_scripts/build.sh      # build ros2_ui_image
 ./docker_scripts/run.sh        # run ros2_ui_container (Linux, host network)
-# or ./docker_scripts/macos_run.sh on macOS: no host network there, so it
-# publishes rosbridge's 9090 explicitly
+# or ./docker_scripts/macos_run.sh on macOS and ./docker_scripts/windows_run.sh
+# on Windows (WSL): they publish rosbridge's 9090 instead of using the host
+# network
 
 # inside the container, the first time and after each change to ros2_ws/src
 bros2                          # colcon build, then source the workspace
