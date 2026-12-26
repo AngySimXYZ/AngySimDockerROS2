@@ -19,6 +19,16 @@ double quaternionToYaw(double qx, double qy, double qz, double qw)
   return std::atan2(siny_cosp, cosy_cosp);
 }
 
+Pose2D sensorPose(const Pose2D & robot, const Pose2D & mount)
+{
+  const double cos_yaw = std::cos(robot.yaw);
+  const double sin_yaw = std::sin(robot.yaw);
+  return Pose2D{
+    robot.x + cos_yaw * mount.x - sin_yaw * mount.y,
+    robot.y + sin_yaw * mount.x + cos_yaw * mount.y,
+    robot.yaw + mount.yaw};
+}
+
 std::vector<Point2D> scanToWorldPoints(
   const std::vector<float> & ranges,
   double angle_min,
@@ -161,8 +171,16 @@ DwaScore scoreCandidate(
   const DwaConfig & config)
 {
   DwaScore result;
-  result.clearance = minClearance(trajectory, obstacles);
-  if (result.clearance < config.robot_radius) {
+  const auto ahead = trajectory.empty() ? trajectory.end() : trajectory.begin() + 1;
+  const double start_clearance = minClearance({trajectory.begin(), ahead}, obstacles);
+  const double ahead_clearance = ahead == trajectory.end() ?
+    start_clearance : minClearance({ahead, trajectory.end()}, obstacles);
+  result.clearance = std::min(start_clearance, ahead_clearance);
+  // In collision when it passes closer than the robot's radius. A robot
+  // already that close (pose noise, a late stop) may still take a move
+  // that gets it no closer, such as turning in place or backing off;
+  // otherwise every candidate fails and it never moves again.
+  if (ahead_clearance < config.robot_radius && ahead_clearance < start_clearance) {
     result.score = -std::numeric_limits<double>::infinity();
     return result;
   }

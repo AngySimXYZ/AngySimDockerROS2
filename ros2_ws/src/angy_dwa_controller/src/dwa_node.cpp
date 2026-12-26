@@ -84,6 +84,9 @@ public:
     declare_parameter<double>("goal_tolerance", 0.25);
     declare_parameter<double>("obstacle_timeout_sec", 0.5);
     declare_parameter<double>("pose_timeout_sec", 0.5);
+    declare_parameter<double>("lidar_x", 0.0);
+    declare_parameter<double>("lidar_y", 0.0);
+    declare_parameter<double>("lidar_yaw", 0.0);
 
     scan_topic_ = get_parameter("scan_topic").as_string();
     pose_topic_ = get_parameter("pose_topic").as_string();
@@ -96,6 +99,10 @@ public:
     obstacle_timeout_ = rclcpp::Duration::from_seconds(
       get_parameter("obstacle_timeout_sec").as_double());
     goal_tolerance_ = get_parameter("goal_tolerance").as_double();
+    lidar_mount_ = Pose2D{
+      get_parameter("lidar_x").as_double(),
+      get_parameter("lidar_y").as_double(),
+      get_parameter("lidar_yaw").as_double()};
 
     const double control_rate_hz = get_parameter("control_rate_hz").as_double();
     const double path_publish_rate_hz = get_parameter("path_publish_rate_hz").as_double();
@@ -231,7 +238,7 @@ private:
       msg->angle_increment,
       msg->range_min,
       msg->range_max,
-      *latest_pose_);
+      sensorPose(*latest_pose_, lidar_mount_));
     latest_obstacles_stamp_ = get_clock()->now();
   }
 
@@ -411,6 +418,7 @@ private:
   rclcpp::Duration pose_timeout_{0, 0};
   rclcpp::Duration obstacle_timeout_{0, 0};
   double goal_tolerance_{0.25};
+  Pose2D lidar_mount_{};
 
   double current_v_{0.0};
   double current_w_{0.0};
