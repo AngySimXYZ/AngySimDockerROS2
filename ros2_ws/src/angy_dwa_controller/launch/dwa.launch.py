@@ -56,6 +56,10 @@ def generate_launch_description() -> LaunchDescription:
              'Stop if no scan in this sim-time window (s).'),
         _arg('pose_timeout_sec', '0.5',
              'Stop if no pose in this sim-time window (s).'),
+        _arg('lidar_x', '0.3',
+             'Lidar mount ahead of the robot origin (m); dwa-lidar-controller: 0.3.'),
+        _arg('lidar_y', '0.0', 'Lidar mount to the left of the robot origin (m).'),
+        _arg('lidar_yaw', '0.0', 'Lidar mount yaw in the robot frame (rad).'),
     ]
     forwarded = [a.name for a in args if a.name != 'use_sim_time']
     params = [{'use_sim_time': LaunchConfiguration('use_sim_time')}]

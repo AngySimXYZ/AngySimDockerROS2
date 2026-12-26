@@ -5,12 +5,12 @@
 // math stays unit-testable in isolation and the ROS-aware node
 // (`dwa_node.cpp`) only deals with message conversion and lifecycle.
 //
-// Frame assumption: the lidar frame is treated as aligned with the
-// robot base frame (no TF). Range readings whose angle is
+// Frame assumption: no TF. The lidar sits at a fixed mount on the robot
+// (`lidar_x`, `lidar_y`, `lidar_yaw` in the robot frame, the sensor's
+// `pose` in the scenario). Range readings whose angle is
 // `angle_min + i * angle_increment` are converted into 2-D points in
-// the sensor frame and then lifted into the world frame using the
-// latest robot pose. This matches the simulator scenarios where the
-// lidar is mounted on the ego vehicle with zero local yaw.
+// the sensor frame and then lifted into the world frame from the
+// lidar's pose: the latest robot pose composed with that mount.
 
 #ifndef ANGY_DWA_CONTROLLER__DWA_CONTROLLER_HPP_
 #define ANGY_DWA_CONTROLLER__DWA_CONTROLLER_HPP_
@@ -82,6 +82,10 @@ struct DwaCandidate
 /// Convert a quaternion (x, y, z, w) into planar yaw in radians.
 double quaternionToYaw(double qx, double qy, double qz, double qw);
 
+/// The pose of a sensor mounted at `mount` (in the robot frame) on a
+/// robot at `robot` (in the world frame).
+Pose2D sensorPose(const Pose2D & robot, const Pose2D & mount);
+
 /// Convert a LaserScan into world-frame (x, y) hit points.
 ///
 /// Discarded reading categories:
@@ -97,8 +101,7 @@ double quaternionToYaw(double qx, double qy, double qz, double qw);
 /// tolerance (0.1% of `range_max`) absorbs the rounding the Gaussian
 /// noise model can add to a saturated reading.
 ///
-/// `sensor_pose` is the pose of the lidar in the world — under our
-/// frame assumption it coincides with the robot pose.
+/// `sensor_pose` is the pose of the lidar in the world (`sensorPose`).
 std::vector<Point2D> scanToWorldPoints(
   const std::vector<float> & ranges,
   double angle_min,
@@ -136,8 +139,10 @@ double minClearance(
   const std::vector<Point2D> & obstacles);
 
 /// Score a rolled-out candidate. Returns the pair (score, clearance).
-/// When `clearance < config.robot_radius` the candidate is in
-/// collision and `score = -infinity`.
+/// The candidate is in collision, `score = -infinity`, when the poses
+/// after the start pass closer than `config.robot_radius` to an
+/// obstacle and closer than the start already is: a robot already
+/// inside its radius may still turn in place or back off.
 struct DwaScore
 {
   double score{0.0};
